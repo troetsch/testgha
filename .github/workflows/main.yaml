@@ -1,0 +1,47 @@
+name: Python Hello World
+
+# Uruchom workflow po pushu do głównej gałęzi
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+# Pozwól na manualne uruchomienie workflow
+  workflow_dispatch:
+
+jobs:
+  hello-world:
+    # Uruchom na najnowszej wersji Ubuntu
+    runs-on: ubuntu-latest
+    
+    steps:
+    # Krok 1: Pobierz kod z repozytorium
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    # Krok 2: Skonfiguruj Python
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'  # Użyj najnowszej stabilnej wersji Python
+    
+    # Krok 3: Sprawdź wersję Python (opcjonalnie)
+    - name: Display Python version
+      run: python --version
+    
+    # Krok 4: Uruchom skrypt app.py
+    - name: Run Hello World script
+      run: python app.py
+    
+    # Krok 5: Dodatkowa weryfikacja że skrypt działa (opcjonalnie)
+    - name: Verify script output
+      run: |
+        echo "Sprawdzanie czy skrypt działa poprawnie..."
+        output=$(python app.py)
+        if [ "$output" = "Hello, World!" ]; then
+          echo "✅ Skrypt działa poprawnie!"
+        else
+          echo "❌ Błąd: nieoczekiwany wynik"
+          exit 1
+        fi
